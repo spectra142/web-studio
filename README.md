@@ -27,7 +27,14 @@ A 10-page brand site for a fictional pocket synthesizer, built by an AI using th
    - **Just the essentials:** you answer 5 questions, and the rest become `[placeholders]`.
 2. **Brief:** turns your answers into an agency-style creative brief.
 3. **Direction:** starts from a real reference design (MotionSites, Godly), picks one signature moment, and sets type, colour, spacing and motion values.
-   - **Product Studio (product sites):** researches the product online and asks you for close-up photos and dimensions if needed. It models the product accurately, builds one key frame for you to approve (and revises until you're happy), then animates the rest.
+   - **Product Studio (product sites):**
+     - researches the product online, and asks you for close-up photos and dimensions if that isn't enough;
+     - models the product with your real logos and labels as textures;
+     - checks the model against your photos with a ghost overlay until the outlines match;
+     - builds one key frame in 2–3 variants on a review page, where you pick one, rotate the model, pin comments and tune colours with sliders, and revises until you approve;
+     - gets a rough animatic of the timing and camera path approved;
+     - builds the final animation as live 3D or an Apple-style frame sequence;
+     - saves a reusable product kit for next time.
 4. **Toolkit:** three build tracks:
    - **A:** a single-file static site (GSAP + Lenis).
    - **B:** React with shadcn/ui, React Bits, Watermelon UI, Uilora and Uiverse.
@@ -47,7 +54,7 @@ A 10-page brand site for a fictional pocket synthesizer, built by an AI using th
 | `references/motion.md` | GSAP, Lenis, react-spring and motion, with 10 tested recipes and guardrails |
 | `references/components.md` | React Bits, Watermelon UI, Uilora, Uiverse/Galaxy, shadcn/ui |
 | `references/three-d.md` | Persistent 3D worlds with React Three Fiber, and custom models with Sculta |
-| `references/product-animation.md` | Product Studio: research a product, get close-ups, model it, approve one key frame, then animate |
+| `references/product-animation.md` | Product Studio: research, close-ups, photo textures, ghost-overlay accuracy check, review page, animatic, live 3D or frame sequence, product kit |
 | `references/inspiration.md` | Reference galleries and optional outside tools |
 
 ## Install

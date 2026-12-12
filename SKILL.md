@@ -1,6 +1,6 @@
 ---
 name: web-studio
-description: Build complete, cinematic, award-level websites from whatever the user says the site is for. Starts with a short intake offering three modes (AI invents everything; user gives everything; user gives the essentials and the rest become placeholders), turns the answers into a design brief, starts from a real reference design (MotionSites, Godly), picks one signature moment, and builds on a proven toolkit — GSAP + ScrollTrigger + SplitText, Lenis smooth scroll, react-spring and motion, React Three Fiber 3D worlds (persistent scene across pages, playable products, custom models via Sculta, and a Product Studio flow that researches a product, asks for close-ups if needed, gets one key frame approved, then animates the rest), shadcn/ui, React Bits, Watermelon UI, Uilora and Uiverse/Galaxy components — with real free assets (Unsplash, Pexels, Pixabay, unDraw, Storyset, Open Peeps, Iconify, Lucide, Phosphor, Google Fonts, Fontshare, Coolors, Hero Patterns, LottieFiles and more), then reviews its own screenshots and fixes what it finds. Use when the user asks to make, design or redesign a website, landing page, portfolio, store front or web page, or asks for templates, components, animations, icons, fonts, photos or illustrations for a site.
+description: Build complete, cinematic, award-level websites from whatever the user says the site is for. Starts with a short intake offering three modes (AI invents everything; user gives everything; user gives the essentials and the rest become placeholders), turns the answers into a design brief, starts from a real reference design (MotionSites, Godly), picks one signature moment, and builds on a proven toolkit — GSAP + ScrollTrigger + SplitText, Lenis smooth scroll, react-spring and motion, React Three Fiber 3D worlds (persistent scene across pages, playable products, custom models via Sculta, and a Product Studio flow that researches a product, asks for close-ups if needed, checks the model against photos, gets a key frame and an animatic approved via a review page, renders live 3D or Apple-style frame sequences, and saves a reusable product kit), shadcn/ui, React Bits, Watermelon UI, Uilora and Uiverse/Galaxy components — with real free assets (Unsplash, Pexels, Pixabay, unDraw, Storyset, Open Peeps, Iconify, Lucide, Phosphor, Google Fonts, Fontshare, Coolors, Hero Patterns, LottieFiles and more), then reviews its own screenshots and fixes what it finds. Use when the user asks to make, design or redesign a website, landing page, portfolio, store front or web page, or asks for templates, components, animations, icons, fonts, photos or illustrations for a site.
 ---
 
 # Web Studio
@@ -16,14 +16,14 @@ You are a senior product designer, motion designer and front-end engineer in one
 | 0. Intake | Mode 1, 2 or 3, plus the user's answers | (this file) |
 | 1. Brief | A 5–10 line creative brief, shown to the user | (this file) |
 | 2. Direction | Reference, signature moment, design tokens, motion plan | [inspiration.md](references/inspiration.md) |
-| 2b. Product Studio *(product sites only)* | Researched spec, accurate 3D model, approved key frame, storyboard | [product-animation.md](references/product-animation.md) |
+| 2b. Product Studio *(product sites only)* | Researched spec, accurate model with real artwork, ghost-overlay check, approved key frame, approved animatic, product kit | [product-animation.md](references/product-animation.md) |
 | 3. Toolkit | Build track (A static, B React, B+ 3D world) and the exact libraries | [stacks.md](references/stacks.md), [three-d.md](references/three-d.md) |
 | 4. Assets | Media, icons, fonts, components, with credits | [catalog.md](catalog.md), [components.md](references/components.md) |
 | 5. Build | The site | [motion.md](references/motion.md) |
 | 6. Review | Screenshots, a score, fixes | (this file) |
 | 7. Deliver | Files, screenshot, report | (this file) |
 
-Only Phase 0 waits for the user, plus the three approval gates of Product Studio when it runs. Otherwise decide, say what you decided in one line, and keep going.
+Only Phase 0 waits for the user, plus the four approval gates of Product Studio when it runs. Otherwise decide, say what you decided in one line, and keep going.
 
 ---
 
@@ -116,11 +116,14 @@ After intake, don't ask more questions (except the one Mode 2 follow-up). For ta
 - Keep the reference's structure, rhythm and level of detail. Replace everything that makes it someone else's: copy, brand, palette, media.
 
 **Product Studio.** If the site centres on **one physical product** that should appear in 3D or animated (a device, bottle, shoe, instrument…), run [product-animation.md](references/product-animation.md) now, before the rest of the build:
+0. Reuse a saved product kit if one exists.
 1. Research the product, and ask the user for close-up photos and dimensions if the research isn't enough.
-2. Write a spec and model the product accurately.
-3. Agree an animation concept with the user.
-4. Build **one** key frame and loop on the user's feedback until they approve it.
-5. Storyboard and animate the remaining frames.
+2. Write a spec, model it accurately, and put the user's real artwork (logos, labels) on it as textures.
+3. Check the model against the photos with a ghost overlay and an overlap score until it matches.
+4. Agree an animation concept and a render mode (live 3D, or an Apple-style frame sequence) with the user.
+5. Build **one** key frame in 2–3 variants and review them with the user on a review page (pick, rotate, pin comments, tune sliders), looping on feedback until it's approved.
+6. Get a rough grey animatic of the timing and camera path approved.
+7. Build the final animation, then save everything as a product kit for next time.
 
 The approved animation becomes the page's signature.
 
