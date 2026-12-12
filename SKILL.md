@@ -46,6 +46,14 @@ Before planning or building anything, ask the user a few questions in **one mess
 - If your environment has a question tool with clickable options (for example `AskUserQuestion` in Claude Code), use it: Question 1 as free text (if needed), Question 2 with the three options, Option 3 marked recommended.
 - Otherwise ask in plain text with the options numbered 1–3, and accept a number, the option name or a description.
 
+**API key reminder (same message, one or two lines, never blocking):** if you can run commands, check whether `PIXABAY_API_KEY`, `UNSPLASH_ACCESS_KEY` and `PEXELS_API_KEY` are set, without printing their values (e.g. `[ -n "$PIXABAY_API_KEY" ] && echo set`). If none are set, or you can't check, add a short note to the intake message:
+- the build will work without keys (you'll browse the photo sites instead);
+- free keys from Pixabay and Unsplash make photo search faster and credit photographers automatically;
+- the setup steps are in the skill's README, under "Add your own API keys";
+- they set keys themselves in their environment, never by pasting them into the chat.
+
+Don't wait for keys and don't ask again in later phases. If some keys are set, say which services you'll use in one line.
+
 **Then follow up based on their answer:**
 
 **Mode 1: Surprise me.** Ask nothing more. Invent one coherent fictional world: consistent name, place, voice, prices and people. Rules:
@@ -151,7 +159,7 @@ Start from that file's skeleton. It already wires smooth scroll, reduced motion 
 - **Search several sources, then choose.** Use 2–3 queries built from the personality + subject ("sourdough bread morning light"). Pick the image that fits the palette and leaves room for text.
 - **Hero media priority:** the user's own assets, then generated media (if you have a generation tool), then the MotionSites video shelf, then stock video (Pexels), then stock photo, then a type-and-motion-led hero with no media.
 - **Icons:** one set via Iconify. **Fonts:** Fontshare or Google Fonts, only the weights you use.
-- **API keys:** use `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY` or `PIXABAY_API_KEY` from the environment if present. Otherwise browse the sites. Never ask the user to paste a key into chat.
+- **API keys:** use `UNSPLASH_ACCESS_KEY`, `PEXELS_API_KEY` or `PIXABAY_API_KEY` from the environment if present. Otherwise browse the sites. Never ask the user to paste a key into chat, never print a key's value, and never write a key into the website's code or any file you deliver. Keys belong only on the user's machine.
 - **Downloads:** prefer hotlinking Unsplash's CDN (allowed, sized with URL params). Downloading files (Pixabay, SVG packs, templates) needs the user's OK first: ask once for the whole build.
 - **Record every asset** (source, author, licence) for `CREDITS.md`.
 

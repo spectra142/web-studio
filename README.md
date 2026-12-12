@@ -62,6 +62,39 @@ git clone https://github.com/spectra142/web-studio ~/.claude/skills/web-studio
 
 **Optional:** it works best with the MotionSites web-builder skill installed alongside it. Without it, it falls back to its own rules.
 
+## Add your own API keys (recommended)
+
+The skill works without any keys: it browses the photo sites instead. With your own free keys it searches photos much faster and credits photographers automatically. **Use your own keys. Nothing in this repo contains anyone's keys.**
+
+| Service | Get a free key | Environment variable |
+|---|---|---|
+| Pixabay | Sign in, then open [pixabay.com/api/docs](https://pixabay.com/api/docs/). Your key is shown on the page. | `PIXABAY_API_KEY` |
+| Unsplash | Confirm your account email, then go to [unsplash.com/oauth/applications](https://unsplash.com/oauth/applications) → **New Application** and copy the **Access Key**. | `UNSPLASH_ACCESS_KEY` |
+| Pexels | [pexels.com/api](https://www.pexels.com/api/) (new keys were paused in December 2026, so check if they're available again). | `PEXELS_API_KEY` |
+
+**Where to put them** (pick one):
+
+- **Claude Code:** add them to `~/.claude/settings.json`, then start a new session:
+  ```json
+  {
+    "env": {
+      "PIXABAY_API_KEY": "your-key-here",
+      "UNSPLASH_ACCESS_KEY": "your-key-here"
+    }
+  }
+  ```
+- **Any terminal-based AI:** add them to your shell profile (`~/.bashrc`, `~/.zshrc`), then open a new terminal:
+  ```bash
+  export PIXABAY_API_KEY="your-key-here"
+  export UNSPLASH_ACCESS_KEY="your-key-here"
+  ```
+- **Chat-only AIs** (no terminal): skip the keys. The skill browses the sites instead.
+
+**Keep them private:**
+- Never paste a key into a chat, a README or a commit.
+- Never put one in a website's code, because anyone can read it there.
+- If a key leaks, create a new one on the service's site.
+
 ## Notes
 
 - Third-party libraries, components and assets keep their own licences. The skill tells the AI to credit each one in a `CREDITS.md` file.
