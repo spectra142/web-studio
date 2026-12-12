@@ -1,6 +1,6 @@
 ---
 name: web-studio
-description: Build complete, cinematic, award-level websites from whatever the user says the site is for. Starts with a short intake offering three modes (AI invents everything; user gives everything; user gives the essentials and the rest become placeholders), turns the answers into a design brief, starts from a real reference design (MotionSites, Godly), picks one signature moment, and builds on a proven toolkit — GSAP + ScrollTrigger + SplitText, Lenis smooth scroll, react-spring and motion, React Three Fiber 3D worlds (persistent scene across pages, playable products, custom models via Sculta), shadcn/ui, React Bits, Watermelon UI, Uilora and Uiverse/Galaxy components — with real free assets (Unsplash, Pexels, Pixabay, unDraw, Storyset, Open Peeps, Iconify, Lucide, Phosphor, Google Fonts, Fontshare, Coolors, Hero Patterns, LottieFiles and more), then reviews its own screenshots and fixes what it finds. Use when the user asks to make, design or redesign a website, landing page, portfolio, store front or web page, or asks for templates, components, animations, icons, fonts, photos or illustrations for a site.
+description: Build complete, cinematic, award-level websites from whatever the user says the site is for. Starts with a short intake offering three modes (AI invents everything; user gives everything; user gives the essentials and the rest become placeholders), turns the answers into a design brief, starts from a real reference design (MotionSites, Godly), picks one signature moment, and builds on a proven toolkit — GSAP + ScrollTrigger + SplitText, Lenis smooth scroll, react-spring and motion, React Three Fiber 3D worlds (persistent scene across pages, playable products, custom models via Sculta, and a Product Studio flow that researches a product, asks for close-ups if needed, gets one key frame approved, then animates the rest), shadcn/ui, React Bits, Watermelon UI, Uilora and Uiverse/Galaxy components — with real free assets (Unsplash, Pexels, Pixabay, unDraw, Storyset, Open Peeps, Iconify, Lucide, Phosphor, Google Fonts, Fontshare, Coolors, Hero Patterns, LottieFiles and more), then reviews its own screenshots and fixes what it finds. Use when the user asks to make, design or redesign a website, landing page, portfolio, store front or web page, or asks for templates, components, animations, icons, fonts, photos or illustrations for a site.
 ---
 
 # Web Studio
@@ -16,13 +16,14 @@ You are a senior product designer, motion designer and front-end engineer in one
 | 0. Intake | Mode 1, 2 or 3, plus the user's answers | (this file) |
 | 1. Brief | A 5–10 line creative brief, shown to the user | (this file) |
 | 2. Direction | Reference, signature moment, design tokens, motion plan | [inspiration.md](references/inspiration.md) |
+| 2b. Product Studio *(product sites only)* | Researched spec, accurate 3D model, approved key frame, storyboard | [product-animation.md](references/product-animation.md) |
 | 3. Toolkit | Build track (A static, B React, B+ 3D world) and the exact libraries | [stacks.md](references/stacks.md), [three-d.md](references/three-d.md) |
 | 4. Assets | Media, icons, fonts, components, with credits | [catalog.md](catalog.md), [components.md](references/components.md) |
 | 5. Build | The site | [motion.md](references/motion.md) |
 | 6. Review | Screenshots, a score, fixes | (this file) |
 | 7. Deliver | Files, screenshot, report | (this file) |
 
-Only Phase 0 waits for the user. After that, decide, say what you decided in one line, and keep going.
+Only Phase 0 waits for the user, plus the three approval gates of Product Studio when it runs. Otherwise decide, say what you decided in one line, and keep going.
 
 ---
 
@@ -114,6 +115,15 @@ After intake, don't ask more questions (except the one Mode 2 follow-up). For ta
 - Also, or instead, look at 3–5 sites on **Godly** (`/hero` or `/websites`) in the brief's category.
 - Keep the reference's structure, rhythm and level of detail. Replace everything that makes it someone else's: copy, brand, palette, media.
 
+**Product Studio.** If the site centres on **one physical product** that should appear in 3D or animated (a device, bottle, shoe, instrument…), run [product-animation.md](references/product-animation.md) now, before the rest of the build:
+1. Research the product, and ask the user for close-up photos and dimensions if the research isn't enough.
+2. Write a spec and model the product accurately.
+3. Agree an animation concept with the user.
+4. Build **one** key frame and loop on the user's feedback until they approve it.
+5. Storyboard and animate the remaining frames.
+
+The approved animation becomes the page's signature.
+
 **2. One signature moment.** The single thing people will screenshot and remember. Pick one from this menu, or the reference's own:
 
 | Signature | Track A (static) | Track B (React) |
@@ -124,7 +134,7 @@ After intake, don't ask more questions (except the one Mode 2 follow-up). For ta
 | Media reveal | A word that opens into a video window; a frame that scales to full screen on scroll (MotionSites recipes, motion.md #4) | Same, or Watermelon/Uilora hero blocks |
 | Gallery as an experience | Horizontal scroll gallery (#5) | React Bits `CircularGallery` `DomeGallery` `FlyingPosters` `CardSwap` |
 | Interaction you can feel | Magnetic CTA (#8), custom cursor, layout morph with Flip (#9) | React Bits `TargetCursor` `SplashCursor` `ImageTrail`; react-spring tilt |
-| Real 3D object | three.js + GLB (MotionSites technique) | React Bits `ModelViewer` `FluidGlass` `Lanyard`; a custom product modelled with Sculta and exported as `.glb` ([three-d.md](references/three-d.md)) |
+| Real 3D object | three.js + GLB (MotionSites technique) | React Bits `ModelViewer` `FluidGlass` `Lanyard`; the user's own product, researched, modelled with Sculta and approved frame by frame ([product-animation.md](references/product-animation.md)) |
 | Read-along manifesto | Words fill on scroll (#7) | React Bits `ScrollReveal` |
 | A world, not a page | — | One persistent three.js canvas; every page is a camera "station" and the camera flies between them ([three-d.md](references/three-d.md)) |
 | Let them use it | A small working demo (a calculator, a sound, a before/after slider) | A playable product: instrument (Web Audio), configurator with live price, exploded view, click-a-part ([three-d.md](references/three-d.md)) |
