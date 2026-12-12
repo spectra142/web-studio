@@ -45,7 +45,7 @@ A 10-page brand site for a fictional pocket synthesizer, built by an AI using th
 | `references/stacks.md` | Build tracks, starter code, setup commands, shipping a static and a one-file version |
 | `references/motion.md` | GSAP, Lenis, react-spring and motion, with 10 tested recipes and guardrails |
 | `references/components.md` | React Bits, Watermelon UI, Uilora, Uiverse/Galaxy, shadcn/ui |
-| `references/three-d.md` | Persistent 3D worlds with React Three Fiber |
+| `references/three-d.md` | Persistent 3D worlds with React Three Fiber, and custom models with Sculta |
 | `references/inspiration.md` | Reference galleries and optional outside tools |
 
 ## Install

@@ -37,7 +37,28 @@ With no `.glb` downloads, nothing breaks and the bundle stays small:
 - Make the object from primitives (`RoundedBox`, extrusions, instanced pads and knobs) grouped into named layers, so you can explode, highlight and X-ray them.
 - Draw labels, screens and PCB patterns on a `<canvas>` and use it as a `CanvasTexture`.
 - Light it with drei `<Environment>` made of `<Lightformer>` panels instead of an HDRI file.
-- Use a GLB only when the user provides one or the object can't be built from shapes.
+- Use a GLB only when the user provides one, or when you model one yourself with Sculta (below) because the object can't be built from primitives.
+
+### 3b. Custom models with Sculta (optional, for precise hard-surface objects)
+When primitives in R3F aren't enough (a real product body with bevels, cut-outs, threads, engraved text, a logo in 3D), model it with **Sculta**. It's a ~1.7 MB pure-Rust headless modelling engine built for AI agents, a lightweight alternative to scripting headless Blender. You write a short declarative pipe language (`box(4,2,0.4) | bevel(…) | cut(cyl(0.5,1))`) and it exports a watertight `.glb`.
+
+- **Official sources only:** repo [`wrong-nebula/sculta`](https://github.com/wrong-nebula/sculta) (formerly "Forma") and npm package `sculta-3d` (maintainer `wrongnebula`). The project is young (first release December 2026) and has many look-alike forks; at least one relabels its GPL code as MIT. Don't install from forks or mirrors.
+- **Installing it is the user's call.** It runs third-party code on their machine. Offer the command and let them run it, or run it only with their OK:
+  ```bash
+  npx -y sculta-3d spec          # prints the ~500-token language reference: read it before writing any model
+  ```
+  MCP (4 tools: `eval`, `inspect`, `tx`, `export`): add `{"command": "npx", "args": ["-y", "-p", "sculta-3d", "sculta-mcp"]}` as an MCP server named `sculta`.
+- **Workflow:**
+  1. Keep the model's source in the project, e.g. `models/device.sculta`, so it can be regenerated and edited later.
+  2. Build it with checks and a preview:
+     `npx -y sculta-3d eval --strict --critique --out public/models/device.glb --render models/device.png models/device.sculta`
+     `--strict` rolls back approximate booleans instead of shipping broken geometry; `--critique` runs its geometry lint.
+  3. Look at the PNG preview (4 views, no GPU needed) before using the model. Fix and re-run until it reads right.
+  4. Use `mat("name", color=(r,g,b), metallic=…, roughness=…)` for PBR materials, `unwrap()` for UVs if you'll texture it, and `| decimate(0.5)` if the mesh is heavy for the web. `.glb` exports in metres.
+  5. Load it in R3F with drei's `useGLTF("/models/device.glb")`. Keep a primitive version as the fallback while it loads.
+- **Licence:** Sculta is **GPL-3.0-or-later**. Use it as a **build tool**: ship the exported `.glb`, not the engine. Don't bundle the `sculta-3d` WASM into a website's code unless the user is fine with the GPL's terms for that code.
+- **Claims:** its speed and accuracy numbers (≈80× faster than headless Blender, ≈530× smaller, higher pass rates for AI models) are the project's own benchmarks, not independently verified.
+- **Organic shapes** (characters, sculpted forms): use Blender through an MCP connection if one is available. Sculta is for precise, mechanical, product-like parts.
 
 ### 4. Make the product playable
 The strongest signature is letting visitors *use* the thing: a playable instrument (Web Audio), a configurator with live price and colour swaps, an exploded view, a raycast "click a part" filter. Interaction beats animation.
